@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoScan AI – Smart Vegetation Monitoring System</title>
+  <meta name="description" content="EcoScan AI uses drone imagery and artificial intelligence to detect plant health issues in urban environments — before damage becomes irreversible." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAV ═══════════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span>EcoScan <span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#demo">AI Demo</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#vision">Vision</a></li>
+      </ul>
+      <a href="#demo" class="btn-nav" id="btn-nav-cta">Try the Demo</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img src="hero_aerial.png" alt="Aerial urban greenery" id="hero-img" />
+      <div class="hero-overlay"></div>
+      <canvas id="scan-canvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Vegetation Intelligence
+      </div>
+      <h1 id="hero-headline">
+        Scan. Understand.<br />
+        <span class="headline-green">Protect Urban Greenery.</span>
+      </h1>
+      <p class="hero-sub" id="hero-sub">
+        Drone imagery meets deep learning. EcoScan AI detects plant stress, disease, and damage before it's visible to the naked eye — giving cities the power to act, not react.
+      </p>
+      <div class="hero-ctas" id="hero-ctas">
+        <a href="#demo" class="btn-primary" id="cta-analyze">
+          <span>Analyze Vegetation</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how" class="btn-ghost" id="cta-how">How It Works</a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat"><span class="stat-num">94.7%</span><span class="stat-label">Detection Accuracy</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3x</span><span class="stat-label">Faster than Manual Survey</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">1km²</span><span class="stat-label">Scanned Per Flight</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" id="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PROBLEM ═══════════════════ -->
+  <section id="problem" class="section">
+    <div class="container">
+      <div class="section-label reveal">The Problem</div>
+      <h2 class="section-title reveal">Urban vegetation is <span class="text-accent">dying in silence.</span></h2>
+      <div class="problem-grid">
+        <div class="problem-card reveal" id="prob-1">
+          <div class="problem-icon">🌡️</div>
+          <div class="problem-bar-wrap"><div class="problem-bar" data-w="82"></div></div>
+          <h3>No Active Monitoring</h3>
+          <p>82% of city parks have zero real-time vegetation health tracking. Issues are found only after trees begin to visibly wilt or die.</p>
+        </div>
+        <div class="problem-card reveal" id="prob-2">
+          <div class="problem-icon">💧</div>
+          <div class="problem-bar-wrap"><div class="problem-bar" data-w="67"></div></div>
+          <h3>Silent Water Stress</h3>
+          <p>Drought stress begins weeks before visible symptoms appear. Without early signals, watering remains guesswork — and plants pay the price.</p>
+        </div>
+        <div class="problem-card reveal" id="prob-3">
+          <div class="problem-icon">🦠</div>
+          <div class="problem-bar-wrap"><div class="problem-bar" data-w="91"></div></div>
+          <h3>Undetected Disease Spread</h3>
+          <p>Plant disease spreads 3–5× faster than it's detected by ground inspectors. By the time it's noticed, neighboring vegetation is already at risk.</p>
+        </div>
+        <div class="problem-card reveal" id="prob-4">
+          <div class="problem-icon">💸</div>
+          <div class="problem-bar-wrap"><div class="problem-bar" data-w="74"></div></div>
+          <h3>Reactive, Not Proactive</h3>
+          <p>Cities spend 3× more treating damaged vegetation than preventing it. The cost of inaction compounds every season.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SOLUTION ═══════════════════ -->
+  <section id="solution" class="section section-dark">
+    <div class="container">
+      <div class="solution-layout">
+        <div class="solution-left">
+          <div class="section-label reveal">The Solution</div>
+          <h2 class="section-title reveal">Intelligence that sees what <span class="text-accent">humans can't.</span></h2>
+          <p class="solution-desc reveal">EcoScan AI transforms raw drone imagery into precise, actionable vegetation health maps — in seconds. Our AI model reads color, texture, and pattern variations to classify every zone of your urban green space.</p>
+          <ul class="solution-features">
+            <li class="reveal"><span class="feat-icon">✦</span> Instant per-zone health classification</li>
+            <li class="reveal"><span class="feat-icon">✦</span> Color + texture + pattern AI analysis</li>
+            <li class="reveal"><span class="feat-icon">✦</span> Weekly automated reporting</li>
+            <li class="reveal"><span class="feat-icon">✦</span> Irrigation system integration-ready</li>
+          </ul>
+          <a href="#demo" class="btn-primary reveal" id="sol-cta">See It In Action</a>
+        </div>
+        <div class="solution-right reveal">
+          <div class="solution-card-outer">
+            <div class="solution-card" id="solution-card">
+              <div class="solution-card-header">
+                <span class="card-status-dot"></span>
+                <span>EcoScan AI — Live Analysis</span>
+              </div>
+              <div class="solution-card-img-wrap">
+                <img src="drone_healthy.png" alt="Healthy park aerial scan" />
+                <div class="solution-overlay-labels">
+                  <span class="ol-tag green" style="top:28%;left:22%">✓ Healthy</span>
+                  <span class="ol-tag yellow" style="top:55%;left:60%">⚠ Stress</span>
+                  <span class="ol-tag red" style="top:72%;left:35%">✕ Damage</span>
+                </div>
+              </div>
+              <div class="solution-card-footer">
+                <div class="mini-stat"><span class="ms-label">Healthy</span><span class="ms-bar"><span class="ms-fill green-fill" style="width:71%"></span></span><span class="ms-val">71%</span></div>
+                <div class="mini-stat"><span class="ms-label">Stress</span><span class="ms-bar"><span class="ms-fill yellow-fill" style="width:19%"></span></span><span class="ms-val">19%</span></div>
+                <div class="mini-stat"><span class="ms-label">Damage</span><span class="ms-bar"><span class="ms-fill red-fill" style="width:10%"></span></span><span class="ms-val">10%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ AI DEMO ═══════════════════ -->
+  <section id="demo" class="section">
+    <div class="container">
+      <div class="section-label reveal">Interactive AI Demo</div>
+      <h2 class="section-title reveal">Experience the scan. <span class="text-accent">See the intelligence.</span></h2>
+      <p class="section-sub reveal">Select a drone image below, then run the AI analysis to see real-time vegetation health output — exactly as EcoScan AI delivers in the field.</p>
+
+      <div class="demo-layout">
+        <!-- Left: Image Selector -->
+        <div class="demo-panel demo-input">
+          <div class="demo-panel-label">01 — Select Drone Image</div>
+          <div class="demo-presets" id="demo-presets">
+            <button class="preset-btn active" id="preset-0" data-idx="0" aria-label="Healthy Park">
+              <img src="drone_healthy.png" alt="Healthy vegetation" />
+              <span class="preset-tag preset-green">Healthy</span>
+            </button>
+            <button class="preset-btn" id="preset-1" data-idx="1" aria-label="Water Stress">
+              <img src="drone_stress.png" alt="Water stress vegetation" />
+              <span class="preset-tag preset-yellow">Water Stress</span>
+            </button>
+            <button class="preset-btn" id="preset-2" data-idx="2" aria-label="Damage Detected">
+              <img src="drone_damaged.png" alt="Damaged vegetation" />
+              <span class="preset-tag preset-red">Damage</span>
+            </button>
+          </div>
+          <div class="demo-upload-zone" id="upload-zone">
+            <input type="file" id="file-upload" accept="image/*" hidden />
+            <div class="upload-inner" id="upload-trigger">
+              <div class="upload-icon">⬆</div>
+              <span>Upload your own drone image</span>
+              <span class="upload-sub">PNG, JPG up to 20MB</span>
+            </div>
+          </div>
+          <button class="btn-analyze" id="btn-analyze">
+            <span id="analyze-text">Run AI Analysis</span>
+            <span class="analyze-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- Center: Image Viewer -->
+        <div class="demo-panel demo-viewer" id="demo-viewer-panel">
+          <div class="demo-panel-label">02 — Drone Input</div>
+          <div class="viewer-frame" id="viewer-frame">
+            <img src="drone_healthy.png" alt="Selected drone image" id="viewer-img" />
+            <canvas id="overlay-canvas"></canvas>
+            <div class="scan-line-anim" id="scan-line"></div>
+            <div class="viewer-corner tl"></div>
+            <div class="viewer-corner tr"></div>
+            <div class="viewer-corner bl"></div>
+            <div class="viewer-corner br"></div>
+            <div class="viewer-idle-label" id="viewer-idle">Ready for analysis</div>
+          </div>
+        </div>
+
+        <!-- Right: Output Panel -->
+        <div class="demo-panel demo-output" id="demo-output-panel">
+          <div class="demo-panel-label">03 — AI Analysis Output</div>
+          <div class="output-state-idle" id="output-idle">
+            <div class="idle-icon">⬡</div>
+            <p>Run the analysis to see results</p>
+          </div>
+          <div class="output-results" id="output-results" style="display:none;">
+            <div class="output-header" id="output-header">
+              <span class="output-badge" id="output-badge">Analyzing…</span>
+              <span class="output-loc">Urban Zone — Sector 4B</span>
+            </div>
+            <div class="result-bars" id="result-bars">
+              <div class="result-row" id="res-healthy">
+                <div class="res-label"><span class="res-dot green-dot"></span>Healthy Vegetation</div>
+                <div class="res-bar-track"><div class="res-bar-fill green-bar" id="bar-healthy" style="width:0%"></div></div>
+                <span class="res-pct" id="pct-healthy">0%</span>
+              </div>
+              <div class="result-row" id="res-stress">
+                <div class="res-label"><span class="res-dot yellow-dot"></span>Water Stress</div>
+                <div class="res-bar-track"><div class="res-bar-fill yellow-bar" id="bar-stress" style="width:0%"></div></div>
+                <span class="res-pct" id="pct-stress">0%</span>
+              </div>
+              <div class="result-row" id="res-damage">
+                <div class="res-label"><span class="res-dot red-dot"></span>Damage / Disease</div>
+                <div class="res-bar-track"><div class="res-bar-fill red-bar" id="bar-damage" style="width:0%"></div></div>
+                <span class="res-pct" id="pct-damage">0%</span>
+              </div>
+            </div>
+            <div class="ai-insight-box" id="ai-insight-box">
+              <div class="aib-label">AI Insight</div>
+              <p id="ai-insight-text">—</p>
+            </div>
+            <div class="output-actions">
+              <button class="out-action-btn" id="btn-export">Export Report</button>
+              <button class="out-action-btn out-secondary" id="btn-alert">Set Alert</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+  <section id="how" class="section section-dark">
+    <div class="container">
+      <div class="section-label reveal">How It Works</div>
+      <h2 class="section-title reveal">Three steps. <span class="text-accent">Total clarity.</span></h2>
+      <div class="how-flow">
+        <div class="how-step reveal" id="how-1">
+          <div class="how-icon-wrap"><div class="how-icon">🚁</div></div>
+          <div class="how-step-num">01</div>
+          <h3>Drone Capture</h3>
+          <p>Autonomous drones fly pre-mapped urban zones, capturing high-resolution multispectral imagery at defined intervals.</p>
+        </div>
+        <div class="how-connector reveal"><div class="conn-line"><div class="conn-dot"></div></div></div>
+        <div class="how-step reveal" id="how-2">
+          <div class="how-icon-wrap"><div class="how-icon">🧠</div></div>
+          <div class="how-step-num">02</div>
+          <h3>AI Processing</h3>
+          <p>Our vision model analyzes color signatures, leaf texture, and canopy patterns to classify each zone with 94.7% accuracy.</p>
+        </div>
+        <div class="how-connector reveal"><div class="conn-line"><div class="conn-dot"></div></div></div>
+        <div class="how-step reveal" id="how-3">
+          <div class="how-icon-wrap"><div class="how-icon">📊</div></div>
+          <div class="how-step-num">03</div>
+          <h3>Actionable Insights</h3>
+          <p>City planners receive instant health maps, prioritized alerts, and irrigation recommendations — ready to act on, not interpret.</p>
+        </div>
+      </div>
+      <div class="how-ai-explain reveal">
+        <div class="aie-icon">🔬</div>
+        <div class="aie-content">
+          <h4>How the AI reads vegetation</h4>
+          <p>Healthy plants reflect light differently than stressed or diseased ones. EcoScan's model is trained on thousands of aerial images to detect subtle shifts in <strong>color tone</strong>, <strong>leaf texture</strong>, and <strong>canopy pattern</strong> — signals invisible at ground level but clear from above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ IMPACT ═══════════════════ -->
+  <section id="impact" class="section">
+    <div class="container">
+      <div class="section-label reveal">Impact</div>
+      <h2 class="section-title reveal">Real numbers. <span class="text-accent">Real change.</span></h2>
+      <div class="impact-grid">
+        <div class="impact-card reveal" id="imp-1">
+          <div class="impact-num" data-target="40">0</div>
+          <div class="impact-unit">%</div>
+          <div class="impact-label">Reduction in plant loss</div>
+          <div class="impact-sub">Early detection prevents irreversible damage before it spreads</div>
+        </div>
+        <div class="impact-card reveal" id="imp-2">
+          <div class="impact-num" data-target="35">0</div>
+          <div class="impact-unit">%</div>
+          <div class="impact-label">Less water wasted</div>
+          <div class="impact-sub">Precision irrigation targets only zones that need it</div>
+        </div>
+        <div class="impact-card reveal" id="imp-3">
+          <div class="impact-num" data-target="3">0</div>
+          <div class="impact-unit">x</div>
+          <div class="impact-label">Faster response time</div>
+          <div class="impact-sub">Alerts reach maintenance teams in minutes, not weeks</div>
+        </div>
+        <div class="impact-card reveal" id="imp-4">
+          <div class="impact-num" data-target="60">0</div>
+          <div class="impact-unit">%</div>
+          <div class="impact-label">Lower survey costs</div>
+          <div class="impact-sub">Autonomous aerial scans replace expensive ground inspections</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ VISION ═══════════════════ -->
+  <section id="vision" class="section section-dark">
+    <div class="container">
+      <div class="section-label reveal">Future Vision</div>
+      <h2 class="section-title reveal">The city that knows its <span class="text-accent">every leaf.</span></h2>
+      <div class="vision-grid">
+        <div class="vision-card reveal" id="vis-1">
+          <div class="vis-glow"></div>
+          <div class="vis-icon">🌆</div>
+          <h3>Smart City Integration</h3>
+          <p>EcoScan AI plugs directly into municipal IoT platforms — becoming the vegetation layer of tomorrow's intelligent cities.</p>
+        </div>
+        <div class="vision-card reveal" id="vis-2">
+          <div class="vis-glow"></div>
+          <div class="vis-icon">🤖</div>
+          <h3>Fully Automated Fleets</h3>
+          <p>Scheduled drone missions, automatic charging stations, and zero human intervention. 24/7 surveillance on autopilot.</p>
+        </div>
+        <div class="vision-card reveal" id="vis-3">
+          <div class="vis-glow"></div>
+          <div class="vis-icon">💧</div>
+          <h3>Smart Irrigation Sync</h3>
+          <p>AI insight flows directly into irrigation controllers. Water is deployed precisely where, when, and how much is needed — automatically.</p>
+        </div>
+        <div class="vision-card reveal" id="vis-4">
+          <div class="vis-glow"></div>
+          <div class="vis-icon">🌍</div>
+          <h3>Global Scalability</h3>
+          <p>From one city block to entire metropolitan regions. EcoScan's cloud architecture scales with zero infrastructure overhead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+  <section id="cta-final" class="section">
+    <div class="container">
+      <div class="final-cta-wrap reveal">
+        <div class="final-glow-orb orb1"></div>
+        <div class="final-glow-orb orb2"></div>
+        <div class="section-label" style="justify-content:center">Get Started</div>
+        <h2 class="final-title">Start monitoring smarter.<br /><span class="text-accent">Today.</span></h2>
+        <p class="final-sub">Join the cities transforming their green spaces with AI-powered precision. Your first scan is free.</p>
+        <div class="final-actions">
+          <a href="#demo" class="btn-primary btn-large" id="final-cta-demo">
+            <span>Try the AI Demo</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:hello@ecoscanai.com" class="btn-ghost btn-large" id="final-cta-contact">Contact Our Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">⬡</span>
+          <span class="footer-name">EcoScan <strong>AI</strong></span>
+          <p class="footer-tagline">Smart Vegetation Monitoring System</p>
+        </div>
+        <div class="footer-links">
+          <a href="#problem">Problem</a>
+          <a href="#solution">Solution</a>
+          <a href="#demo">Demo</a>
+          <a href="#how">How It Works</a>
+          <a href="#impact">Impact</a>
+          <a href="#vision">Vision</a>
+        </div>
+        <p class="footer-copy">© 2026 EcoScan AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
